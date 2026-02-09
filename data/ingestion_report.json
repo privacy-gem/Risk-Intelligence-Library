@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-02-09T13:19:22.890874+00:00",
+  "files": {
+    "AI Security Risk Assessment.pdf": {
+      "count": 34,
+      "errors": []
+    },
+    "AIAAIC harms taxonomy - v1.8 (1).pdf": {
+      "count": 1,
+      "errors": []
+    },
+    "AIAAIC harms taxonomy - v1.8.pdf": {
+      "count": 1,
+      "errors": []
+    },
+    "Artificial Intelligence Risk Register (Template) (1).xlsx": {
+      "count": 75,
+      "errors": []
+    },
+    "Copy of The AI Risk Repository V4_03_12_2025.xlsx": {
+      "count": 3135,
+      "errors": []
+    },
+    "Data Protection Risk Register - Ulinzi.xlsx": {
+      "count": 223,
+      "errors": []
+    },
+    "Mapping AI Risk Mitigations.pdf": {
+      "count": 157,
+      "errors": []
+    },
+    "OWASP-AI-Testing-Guide-v0.91 (1).pdf": {
+      "count": 332,
+      "errors": []
+    },
+    "OWASP-AI-Testing-Guide-v0.91.pdf": {
+      "count": 332,
+      "errors": []
+    },
+    "OWASP-AIMA_V1.pdf": {
+      "count": 84,
+      "errors": []
+    },
+    "PANOPTIC V2-0 Mapping Template bbg.9177ddec7842b60e8708.pptx": {
+      "count": 0,
+      "errors": []
+    },
+    "PANOPTIC-Taxonomy-v1-Publicly-Released.8600afae49b9693baccd.xlsx": {
+      "count": 163,
+      "errors": []
+    },
+    "Risk register.xlsx": {
+      "count": 71,
+      "errors": []
+    },
+    "Secure Control Framework  (Custom).xlsx": {
+      "count": 514,
+      "errors": []
+    },
+    "The AI Model Risk Catalog.pdf": {
+      "count": 114,
+      "errors": []
+    },
+    "ai-and-dp-risk-toolkit-v1_0.xlsx": {
+      "count": 113,
+      "errors": []
+    }
+  },
+  "errors": [],
+  "counts": {
+    "raw": 5349,
+    "cleaned": 5098,
+    "canonical": 300
+  }
+}

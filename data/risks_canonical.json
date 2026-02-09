@@ -1,0 +1,5346 @@
+[
+  {
+    "risk_id": "AI-R-001",
+    "title": "Training data contains personal data without proper legal basis",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Personal data is scraped or ingested into training pipelines without a clear legal basis, inadequate notice, or missing records of processing. This can lead to unlawful processing, data subject complaints, and negative DPIA findings. Impact includes regulatory fines, mandated retraining, and reputational damage under GDPR and the EU AI Act for high-risk systems.",
+    "mitigations": [
+      {
+        "control_name": "Data protection impact assessments for AI use cases",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data minimisation and purpose limitation in data pipelines",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Records of processing and lawful-basis catalog for AI training data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic privacy audits of training datasets",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation workflows to delete or replace unlawful data and retrain models",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "EU AI Act",
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "PII",
+        "training-data",
+        "lawful-basis",
+        "high-risk"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-002",
+    "title": "Model memorisation enables reconstruction of personal data",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Large models overfit or memorise rare training examples, allowing adversaries to extract personal data via model inversion or targeted prompting. This can cause confidentiality breaches, deanonymisation, and violations of data protection principles. Impact includes regulatory action, civil claims, and mandatory redesign for general-purpose and high-risk AI models.",
+    "mitigations": [
+      {
+        "control_name": "Differential privacy or regularisation during training",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limits on training data sensitivity and retention",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Red-teaming and privacy leakage testing",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Prompt and output filtering to block personal-data disclosures",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Incident handling and notification playbooks for AI privacy leaks",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "model-inversion",
+        "membership-inference",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-003",
+    "title": "Inference-time over-collection of user data",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "AI services log excessive user queries, metadata, or device information without necessity or transparency. These logs may be repurposed for secondary profiling or used outside the original context. Impact includes privacy complaints, loss of user trust, and non-compliance with transparency and data minimisation requirements.",
+    "mitigations": [
+      {
+        "control_name": "Logging and telemetry minimisation standards for AI services",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Configurable retention limits and anonymisation for usage data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular reviews of log fields against necessity criteria",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Data deletion tools and fulfilment of access/erasure rights",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "telemetry",
+        "logs",
+        "privacy-by-design"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-004",
+    "title": "Biased training data leads to discriminatory outcomes",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Historical datasets encode structural biases or under-represent certain groups, and these patterns are learned by the model. This results in systematically different error rates, unfair decisions, or exclusion of protected groups. Impact includes discrimination claims, fundamental rights violations, and regulatory findings under AI Act fairness expectations.",
+    "mitigations": [
+      {
+        "control_name": "Data profiling and representativeness analysis by demographics",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of debiasing techniques and reweighting",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular fairness audits across sensitive attributes",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation through model retraining and policy updates",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "bias",
+        "fairness",
+        "HR",
+        "credit-scoring"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-005",
+    "title": "Poor data quality causes unsafe or erroneous outputs",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Training or input data contains errors, missing values, or outdated labels, and quality controls are weak. Models trained on this data produce unreliable predictions or recommendations. Impact ranges from minor user inconvenience to significant safety incidents in decision-support or cyber-physical systems.",
+    "mitigations": [
+      {
+        "control_name": "Data quality rules and validation gates in pipelines",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Versioning of datasets and labels",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data quality monitoring and anomaly detection",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Controlled rollback and retraining with corrected data",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "data-quality",
+        "MLOps",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-006",
+    "title": "Data poisoning corrupts model behaviour",
+    "category": "Data",
+    "sub_category": "Data integrity",
+    "description": "Attackers or insiders inject crafted samples into training or fine-tuning data to steer model behaviour or embed backdoors. This can cause targeted misclassifications or hidden triggers in production. Impact includes security compromise, safety incidents, and loss of trust in AI systems.",
+    "mitigations": [
+      {
+        "control_name": "Access controls and approvals for training data sources",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of trusted, integrity-protected datasets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Statistical and outlier detection on training data",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Retraining from clean baselines and revocation of compromised models",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "data-poisoning",
+        "backdoor",
+        "integrity"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-007",
+    "title": "Insecure data pipelines allow tampering",
+    "category": "Data",
+    "sub_category": "Data integrity",
+    "description": "Data flows from collection to training and inference traverse poorly secured storage and transfer mechanisms. Attackers can alter or delete data in transit or at rest. Impact includes undetected model degradation, manipulated analytics, and regulatory concerns for integrity and security of processing.",
+    "mitigations": [
+      {
+        "control_name": "Encryption in transit and at rest for AI data stores",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Strong authentication and least-privilege on ETL jobs",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Integrity checks, checksums, and tamper-evident logs",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Incident response and re-ingestion from authoritative sources",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "ETL",
+        "integrity",
+        "crypto"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-008",
+    "title": "Adversarial examples cause misclassification",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Attackers craft inputs specifically designed to fool the model while appearing benign to humans. The model misclassifies or outputs harmful responses, especially in image, speech, or text classification tasks. Impact includes security bypasses, fraud, and safety incidents in high-risk environments.",
+    "mitigations": [
+      {
+        "control_name": "Adversarial training and robustness testing",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Input validation and anomaly detection",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Runtime monitoring for unusual error patterns",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model updates with hardened architectures",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "adversarial-examples",
+        "robustness",
+        "evasion"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-009",
+    "title": "Jailbreak and prompt injection bypass safety controls",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Users craft prompts or payloads that circumvent safety instructions or alignment layers in generative models. This leads to harmful content, guidance for wrongdoing, or leakage of restricted information. Impact includes misuse at scale, regulatory scrutiny, and brand damage.",
+    "mitigations": [
+      {
+        "control_name": "Defence-in-depth alignment and safety layers",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Prompt-level and output-level content filters",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Red-teaming for jailbreak and prompt injection vectors",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rapid model patching and safety rule updates",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "LLM",
+        "prompt-injection",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-010",
+    "title": "Hallucinations cause users to act on false information",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Generative models produce plausible but incorrect or fabricated outputs without signalling uncertainty. Users over-trust the system, especially in expert domains like medicine, law, or cybersecurity. Impact includes bad decisions, safety risks, and liability exposure.",
+    "mitigations": [
+      {
+        "control_name": "Calibrated output with uncertainty indicators or citations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Guardrails restricting use in critical decisions without human review",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User training on limitations and verification practices",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Post-deployment monitoring of incident reports",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "hallucination",
+        "decision-support",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-011",
+    "title": "Automation bias and deskilling of staff",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Operators gradually defer to AI recommendations and reduce their own critical assessment, even when outputs are questionable. Over time, human skills atrophy and the organisation cannot safely operate without AI. Impact includes brittleness during outages, incident escalation, and systemic risk.",
+    "mitigations": [
+      {
+        "control_name": "Clear human-in-the-loop policies with override authority",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Training programs to maintain human expertise",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic drills operating without AI assistance",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Workflow redesign after incident reviews",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "automation-bias",
+        "HITL",
+        "resilience"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-012",
+    "title": "Lack of explainability undermines oversight",
+    "category": "Model",
+    "sub_category": "Explainability",
+    "description": "Complex models operate as opaque black boxes and no meaningful explanations are available for key decisions. Regulators, auditors, or affected individuals cannot understand or contest outcomes. Impact includes compliance gaps for high-risk AI and erosion of trust.",
+    "mitigations": [
+      {
+        "control_name": "Model selection and design with explainability in mind",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of explainable AI techniques suitable for the domain",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documentation of model rationale and known limitations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Processes for providing understandable reasons to affected users",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "EU AI Act"
+      ],
+      "tags": [
+        "explainability",
+        "contestability",
+        "high-risk"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-013",
+    "title": "Inadequate documentation of model lifecycle",
+    "category": "Model",
+    "sub_category": "Lifecycle management",
+    "description": "Model versions, training runs, and configuration changes are poorly documented or not linked to production deployments. It becomes difficult to reproduce results, investigate incidents, or demonstrate due diligence. Impact includes operational confusion and weaker defence in regulatory or legal proceedings.",
+    "mitigations": [
+      {
+        "control_name": "MLOps practices with full lineage tracking",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Change management and approval workflows for models",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic reviews of documentation completeness",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Backfilling and remediation of missing records",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "MLOps",
+        "traceability",
+        "lifecycle"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-014",
+    "title": "Inadequate access control to models and data",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Administrative consoles, model endpoints, and data stores are exposed to overly broad internal or external access. Attackers or curious insiders can extract models, data, or system secrets. Impact includes breaches, IP theft, and compliance violations.",
+    "mitigations": [
+      {
+        "control_name": "Strong authentication and role-based access control for AI components",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Network segmentation and zero-trust principles",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Access logging and anomaly monitoring",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rapid access revocation and incident response procedures",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "RBAC",
+        "zero-trust",
+        "insider"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-015",
+    "title": "Model theft via unsecured APIs",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Public APIs expose rich query access without rate limits, authentication, or usage controls. Attackers can perform model extraction by querying and reconstructing model behaviour. Impact includes loss of competitive advantage and increased exposure to downstream misuse.",
+    "mitigations": [
+      {
+        "control_name": "Authentication, authorisation, and tiered access for APIs",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Rate limiting and abuse detection",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Watermarking or fingerprinting of model responses",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Rotating and updating models when extraction is suspected",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "model-extraction",
+        "API-security",
+        "IP"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-016",
+    "title": "Unvetted third-party models introduce vulnerabilities",
+    "category": "Infrastructure",
+    "sub_category": "Supply chain",
+    "description": "Pre-trained or open-source models are integrated without security review or provenance checks. Hidden backdoors, vulnerabilities, or licensing issues remain undetected. Impact includes compromised systems, legal disputes, and difficulties meeting regulatory expectations.",
+    "mitigations": [
+      {
+        "control_name": "Supplier due diligence and security assessments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "AIBOM/SBOM-style documentation for third-party AI components",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Vulnerability scanning and red-teaming of integrated models",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Replacement and remediation plans for untrusted components",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "third-party",
+        "open-source",
+        "AIBOM"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-017",
+    "title": "Dependency on external AI providers creates concentration risk",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "Critical processes rely heavily on a small number of external AI providers or APIs. Outages, policy changes, or incidents at the provider can disrupt operations or suddenly change system behaviour. Impact includes downtime, service degradation, and regulatory concern for operational resilience.",
+    "mitigations": [
+      {
+        "control_name": "Multi-vendor strategies and fallback options",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Contractual SLAs and incident communication clauses",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Business continuity plans for AI service outages",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular resilience exercises simulating provider failure",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "resilience",
+        "outsourcing",
+        "BCP"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-018",
+    "title": "Absence of an AI risk management framework",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "The organisation deploys AI systems without a structured governance framework aligning with recognised standards. Risks are handled ad hoc, and responsibilities are unclear. Impact includes inconsistent controls, regulatory gaps, and inability to demonstrate state-of-the-art risk management.",
+    "mitigations": [
+      {
+        "control_name": "Establishment of an AI governance framework and policies",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Appointment of AI risk owners and governance roles",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic AI risk assessments and impact assessments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Governance reviews and program improvements after incidents",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "governance",
+        "risk-management",
+        "framework"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-019",
+    "title": "Non-compliance with AI-specific regulation",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "High-risk or general-purpose AI systems fall in scope of regulation, but required controls, documentation, and conformity assessments are incomplete. Missing risk management, data governance, or transparency measures create legal exposure. Impact includes fines, withdrawal of systems, and mandatory redesigns.",
+    "mitigations": [
+      {
+        "control_name": "Regulatory mapping and classification of AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Implementation of quality and risk management systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic internal audits of AI regulatory compliance",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation plans and technical documentation updates",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "high-risk-AI",
+        "regulation",
+        "compliance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-020",
+    "title": "Inadequate human oversight arrangements",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Systems that require human oversight have unclear roles, insufficient training, or unworkable escalation paths. Human reviewers either rubber-stamp AI decisions or cannot intervene effectively. Impact includes safety incidents, unfair outcomes, and regulatory breaches.",
+    "mitigations": [
+      {
+        "control_name": "Clear oversight and escalation procedures",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Training for human operators on AI limitations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of oversight effectiveness and override rates",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Redesign of workflows based on oversight performance",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "HITL",
+        "oversight",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-021",
+    "title": "Malicious use of AI for cyberattacks and disinformation",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "General-purpose AI models lower the barrier for creating malware, phishing campaigns, and deepfake content. Attackers scale operations, target individuals, and undermine democratic processes. Impact includes increased cybercrime, social harm, and national-level security concerns.",
+    "mitigations": [
+      {
+        "control_name": "Safety policies restricting dangerous capabilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Abuse monitoring and takedown mechanisms",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Cooperation with regulators and platforms on threat intelligence",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "User education on AI-enabled social engineering",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "malware",
+        "phishing",
+        "deepfake"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-022",
+    "title": "Fundamental rights violations through intrusive AI practices",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "AI is deployed for intrusive monitoring, biometric categorisation, or behavioural prediction with weak safeguards. Individuals are tracked, scored, or profiled in ways that affect access to services or freedoms. Impact includes severe rights violations and use of prohibited practices under regional AI regulation.",
+    "mitigations": [
+      {
+        "control_name": "Prohibition or strict limitation of high-risk intrusive practices",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Fundamental rights impact assessments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "External oversight and independent ethics boards",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Suspension or withdrawal of problematic systems",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "biometrics",
+        "social-scoring",
+        "fundamental-rights"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-023",
+    "title": "Labour displacement and unfair working conditions from AI adoption",
+    "category": "Societal",
+    "sub_category": "Labour & economic impact",
+    "description": "AI adoption leads to job restructuring and automation without adequate planning or worker protections. Workers may face intensified monitoring, opaque performance scoring, or sudden redundancy. Impact includes social unrest, reputational harm, and potential labour law issues.",
+    "mitigations": [
+      {
+        "control_name": "Socio-economic impact assessments for major AI deployments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Consultation with workers and representatives",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of AI impacts on workload and wellbeing",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Mitigation measures such as retraining and role redesign",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "labour",
+        "workplace",
+        "monitoring"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-024",
+    "title": "AI-enabled fraud in financial services",
+    "category": "Model",
+    "sub_category": "Misuse",
+    "description": "Attackers use AI-generated documents, voices, or synthetic identities to bypass identity verification and fraud controls. Financial institutions may not be prepared for AI-augmented fraud tactics. Impact includes financial losses, customer harm, and regulatory penalties.",
+    "mitigations": [
+      {
+        "control_name": "AI-aware fraud detection including synthetic identity patterns",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Multi-factor and risk-based authentication mechanisms",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Continuous monitoring for unusual transaction behaviours",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Fraud incident response and customer notification processes",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "fraud",
+        "identity",
+        "financial-services"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-025",
+    "title": "AI-generated social engineering improves phishing effectiveness",
+    "category": "Model",
+    "sub_category": "Misuse",
+    "description": "Attackers leverage language models to craft highly personalised phishing emails, messages, and voice calls at scale. Traditional phishing indicators become less reliable for users. Impact includes increased credential theft, account takeover, and data breaches.",
+    "mitigations": [
+      {
+        "control_name": "Advanced email and message filtering trained on AI-generated phishing",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User awareness training focused on AI-enhanced phishing",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Multi-factor authentication for critical systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring and response workflows for suspicious login activities",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "phishing",
+        "social-engineering",
+        "LLM"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-026",
+    "title": "Insufficient segregation of duties in AI development and deployment",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "The same individuals design, train, approve, and deploy AI models without independent review. Errors, biases, or backdoors can be introduced and go unchallenged. Impact includes heightened fraud risk, weakened internal controls, and audit findings.",
+    "mitigations": [
+      {
+        "control_name": "Role separation between development, validation, and production deployment",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Formal approval workflows for model promotion to production",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Independent model validation and review",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Corrective action plans after control failures",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "segregation-of-duties",
+        "internal-controls",
+        "lifecycle"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-027",
+    "title": "Shadow AI systems bypass governance controls",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Business units adopt external AI tools or build small local models without informing central governance bodies. These shadow systems process sensitive data and influence decisions with no oversight. Impact includes unmanaged risks, inconsistent controls, and regulatory gaps.",
+    "mitigations": [
+      {
+        "control_name": "Policies requiring registration of AI systems and tools",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Discovery of AI usage via surveys and technical inventories",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Integration of discovered systems into governance processes",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Awareness campaigns on risks of ungoverned AI usage",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "shadow-IT",
+        "AI-inventory",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-028",
+    "title": "Misalignment between AI and organisational values",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "AI systems are optimised purely for performance or profit metrics that conflict with stated organisational values or ethics codes. This misalignment leads to behaviour that is technically effective but socially or ethically unacceptable. Impact includes reputational damage and loss of stakeholder trust.",
+    "mitigations": [
+      {
+        "control_name": "Definition of AI principles aligned with organisational values",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Inclusion of ethics reviews in AI project approval",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular assessment of AI outcomes against values",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model and policy adjustments when misalignment is detected",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "alignment",
+        "ethics",
+        "values"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-029",
+    "title": "Insufficient stakeholder engagement in AI design",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "AI systems are designed and deployed without input from affected stakeholders such as users, customers, or impacted communities. Designers overlook important context, needs, and potential harms. Impact includes poor adoption, unanticipated negative effects, and public backlash.",
+    "mitigations": [
+      {
+        "control_name": "Stakeholder mapping and engagement plans for significant AI projects",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Incorporation of feedback from pilots and consultations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Continuous channels for stakeholder feedback post-deployment",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Design iterations based on stakeholder insights",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "stakeholders",
+        "participation",
+        "design"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-030",
+    "title": "Inadequate testing of AI under realistic conditions",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Models are validated only on clean benchmark datasets and do not undergo realistic scenario testing. Edge cases, rare events, and adversarial conditions remain untested. Impact includes unexpected failures in production and potential safety incidents.",
+    "mitigations": [
+      {
+        "control_name": "Scenario-based testing reflecting real-world conditions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Stress and edge-case testing protocols",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Post-deployment monitoring for performance deviations",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model updates triggered by observed failures",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "testing",
+        "safety",
+        "validation"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-031",
+    "title": "Overly broad data access for AI experimentation",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "Data scientists and engineers receive extensive access to production data for experimentation, beyond what is necessary. Sensitive or personal data is copied into unmanaged environments. Impact includes increased breach risk and difficulty enforcing data protection principles.",
+    "mitigations": [
+      {
+        "control_name": "Role-based data access with least-privilege for experimentation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of anonymised or synthetic data for many experiment types",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of data access patterns by AI teams",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Cleanup and decommissioning of temporary experiment datasets",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "access-control",
+        "sandbox",
+        "data-governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-032",
+    "title": "Data lineage gaps obscure provenance for AI training data",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "Organisations compile training datasets from multiple sources without tracking provenance, licences, and transformations. When issues arise, it is unclear which data must be corrected or removed. Impact includes difficulty responding to data subject requests, legal claims, and quality problems.",
+    "mitigations": [
+      {
+        "control_name": "Metadata standards capturing source and licence information",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data catalogues linking datasets to AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular audits of data lineage completeness",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation projects to backfill missing metadata",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "lineage",
+        "provenance",
+        "data-governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-033",
+    "title": "Lack of consent or transparency for AI use in customer interactions",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "Customers interact with AI systems such as chatbots or decision engines without being informed about the use of AI or its implications. They cannot make informed choices or request human assistance. Impact includes loss of trust, complaints, and regulatory findings around transparency.",
+    "mitigations": [
+      {
+        "control_name": "Clear notices that customers are interacting with AI",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Options to escalate to human operators",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documentation of AI roles in customer journeys",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of complaints related to AI interactions",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "transparency",
+        "customer-service",
+        "HITL"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-034",
+    "title": "AI misuse by insiders for unauthorised profiling",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Employees use internal AI tools and data access to build profiles of colleagues, customers, or partners for personal curiosity or unauthorised purposes. This profiling may reveal sensitive attributes or inferred interests. Impact includes privacy violations, internal mistrust, and regulatory exposure.",
+    "mitigations": [
+      {
+        "control_name": "Acceptable use policies for AI tools and data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of unusual query patterns and profiling activities",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Disciplinary procedures for misuse of AI systems",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Training on privacy obligations and internal data ethics",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "insider",
+        "profiling",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-035",
+    "title": "Poor calibration of risk scores causes misprioritisation",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "AI systems output risk or probability scores that are poorly calibrated to actual outcomes. Decision-makers either overreact to low risks or ignore high risks. Impact includes inefficient resource allocation and missed prevention opportunities in areas like fraud, security, or healthcare.",
+    "mitigations": [
+      {
+        "control_name": "Calibration analysis during model validation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Threshold-setting guided by empirical outcome data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Ongoing monitoring of score performance and outcomes",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustment of models and thresholds based on monitoring results",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "calibration",
+        "risk-scores",
+        "decision-support"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-036",
+    "title": "Inconsistent application of fairness criteria across AI systems",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Different teams define and measure fairness in incompatible ways across AI systems. Stakeholders receive conflicting assurances and cannot compare fairness performance. Impact includes fragmented practices, legal uncertainty, and difficulty defending fairness choices.",
+    "mitigations": [
+      {
+        "control_name": "Organisation-wide guidance on fairness definitions and metrics",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Central coordination of fairness evaluations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Review of fairness reports for consistency",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Harmonisation of approaches where inconsistencies are found",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "fairness",
+        "metrics",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-037",
+    "title": "Failure to decommission obsolete AI systems",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Legacy AI models remain in production or accessible test environments long after replacement. They may still receive traffic or be used by some users. Impact includes inconsistent decisions, security vulnerabilities, and confusion over which system is authoritative.",
+    "mitigations": [
+      {
+        "control_name": "Lifecycle policies specifying decommissioning criteria",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Inventory of active and retired AI systems",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Technical measures to disable obsolete endpoints",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Communication plans for users during system replacement",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "decommissioning",
+        "lifecycle",
+        "inventory"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-038",
+    "title": "Weak backup and recovery for AI artifacts",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "Model artifacts, training configurations, and datasets are not properly backed up or tested for recovery. In case of corruption or accidental deletion, the organisation cannot restore AI capabilities quickly. Impact includes prolonged outages and costly retraining from scratch.",
+    "mitigations": [
+      {
+        "control_name": "Backup strategies covering models, data, and configurations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular recovery drills for AI components",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Version control and immutability for critical artifacts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documented restoration procedures for AI services",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 27001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "backup",
+        "disaster-recovery",
+        "resilience"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-039",
+    "title": "Monitoring dashboards for AI are not actionable",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "AI monitoring dashboards present complex metrics without clear thresholds, alerts, or responsibilities. Issues in performance, fairness, or drift are visible but not acted upon. Impact includes slow responses to emerging problems and avoidable incidents.",
+    "mitigations": [
+      {
+        "control_name": "Definition of actionable indicators and alert thresholds",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Assignment of ownership for monitoring dashboards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Routine review meetings focused on AI monitoring outputs",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Follow-up tracking for actions taken on alerts",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "monitoring",
+        "alerting",
+        "operations"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-040",
+    "title": "Security testing does not cover AI-specific threats",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "Penetration tests and vulnerability assessments focus on traditional web and network issues, overlooking AI-specific threats such as model extraction, poisoning, or adversarial inputs. Impact includes a false sense of security and unaddressed AI attack vectors.",
+    "mitigations": [
+      {
+        "control_name": "Inclusion of AI-specific scenarios in security testing scopes",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of specialised AI security testing tools and expertise",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking and remediation of AI-specific vulnerabilities",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Periodic updates of test plans as AI threat landscape evolves",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "security-testing",
+        "AI-attacks",
+        "penetration-testing"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-041",
+    "title": "Use of outdated models despite known defects",
+    "category": "Model",
+    "sub_category": "Lifecycle management",
+    "description": "Known issues in deployed models, such as biases or safety defects, are documented but upgrades are delayed due to cost or complexity. Outdated models continue to affect users and decisions. Impact includes ongoing harm, repeated incidents, and criticism for ignoring known problems.",
+    "mitigations": [
+      {
+        "control_name": "Prioritisation of model fixes based on risk severity",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Upgrade roadmaps with clear timelines",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking of open issues and associated incidents",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Decommissioning or restricting high-risk outdated models",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "technical-debt",
+        "lifecycle",
+        "risk-prioritisation"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-042",
+    "title": "Overfitting due to inadequate validation techniques",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Models are tuned extensively on limited validation sets, leading to overfitting on benchmark data while underperforming in real-world conditions. Teams misinterpret metric improvements as genuine performance gains. Impact includes unexpected errors, safety issues, and user dissatisfaction.",
+    "mitigations": [
+      {
+        "control_name": "Use of robust cross-validation and hold-out sets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Evaluation on out-of-distribution and real-world samples",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring performance after deployment on live data",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model simplification or regularisation when overfitting is detected",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "overfitting",
+        "validation",
+        "generalisation"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-043",
+    "title": "Inadequate handling of missing or partial input data",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Models are not designed or tested to handle missing, partial, or noisy inputs, causing unpredictable behaviour when real-world data is incomplete. Users may still act on these outputs. Impact includes degraded performance and potential safety incidents in critical applications.",
+    "mitigations": [
+      {
+        "control_name": "Explicit strategies for imputing or rejecting incomplete data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Input validation rules to detect missing or corrupted fields",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User interface cues when inputs are insufficient for reliable output",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for error patterns associated with incomplete inputs",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "data-quality",
+        "input-validation",
+        "robustness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-044",
+    "title": "Insufficient multilingual support causing unequal outcomes",
+    "category": "Model",
+    "sub_category": "Bias & fairness",
+    "description": "AI systems perform well in major languages but poorly in minority or regional languages. Users of under-supported languages receive lower-quality service. Impact includes inequitable treatment, accessibility barriers, and potential discrimination claims.",
+    "mitigations": [
+      {
+        "control_name": "Performance evaluation across supported languages",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Targeted data collection and model adaptation for under-served languages",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Clear communication about supported languages and limitations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Fallback to human support where AI performance is inadequate",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "multilingual",
+        "accessibility",
+        "fairness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-045",
+    "title": "Unintended reinforcement of harmful stereotypes in outputs",
+    "category": "Model",
+    "sub_category": "Bias & fairness",
+    "description": "Generative or predictive systems reproduce harmful stereotypes about protected groups due to biased training data or objective choices. These outputs can influence perceptions and decisions. Impact includes reputational damage, user harm, and complaints to regulators.",
+    "mitigations": [
+      {
+        "control_name": "Content filters for stereotype and hate-speech patterns",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Fairness and bias evaluations focused on text or image outputs",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Bias mitigation in training data and model architectures",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Incident-handling for reported harmful outputs",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "stereotypes",
+        "generative-AI",
+        "fairness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-046",
+    "title": "Model evaluation ignores subgroup performance",
+    "category": "Model",
+    "sub_category": "Bias & fairness",
+    "description": "Evaluation focuses on overall metrics such as accuracy or F1, without analysing performance across relevant subgroups. Significant disparities remain hidden. Impact includes unrecognised harms to specific populations and failure to meet fairness expectations.",
+    "mitigations": [
+      {
+        "control_name": "Definition of relevant subgroups for each use case",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular reporting of metrics broken down by subgroup",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remedial actions such as rebalancing or model adjustments",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Governance review of subgroup metrics for critical systems",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "fairness",
+        "subgroups",
+        "metrics"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-047",
+    "title": "Contextual misuse of model outputs beyond design scope",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Outputs intended as suggestions or low-stakes content are repurposed for high-stakes decisions, such as medical or legal advice. The model is not calibrated for these contexts. Impact includes inappropriate reliance, harm to individuals, and liability exposure.",
+    "mitigations": [
+      {
+        "control_name": "Clear labelling of intended use and risk level for each AI tool",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Technical restrictions preventing use in prohibited contexts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for use in high-risk domains",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Corrective communication and product changes after misuse incidents",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "scope-of-use",
+        "misuse",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-048",
+    "title": "Insufficient consideration of cultural context in AI behaviour",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "AI systems trained predominantly on content from certain cultures may misinterpret or poorly handle content from others. This misalignment can lead to inappropriate or offensive outputs. Impact includes user alienation and reputational risk in global deployments.",
+    "mitigations": [
+      {
+        "control_name": "Inclusion of culturally diverse data during model development",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regional customisation and localisation of AI behaviour",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Feedback channels for cultural issues and local expert review",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Targeted adjustments based on regional feedback",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "culture",
+        "localisation",
+        "UX"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-049",
+    "title": "Overreliance on benchmarks that do not reflect real-world risk",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Teams optimise for public benchmarks that are only loosely related to practical deployment contexts. High benchmark scores create a perception of safety and capability that may not hold in practice. Impact includes misaligned incentives and undetected real-world risks.",
+    "mitigations": [
+      {
+        "control_name": "Selection of evaluation metrics aligned with real use cases",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Combination of benchmark tests with domain-specific evaluations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic review of benchmarks and their relevance",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustment of KPIs and incentives to reflect real-world risk",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "benchmarks",
+        "metrics",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-050",
+    "title": "Model compression and optimisation degrade safety properties",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Techniques such as quantisation, pruning, or distillation are applied to reduce model size and latency. These changes can inadvertently reduce robustness or fairness preserved in the original model. Impact includes unexpected regressions in safety-critical systems.",
+    "mitigations": [
+      {
+        "control_name": "Re-evaluation of safety and fairness after optimisation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Side-by-side comparison of original and compressed model performance",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rollback mechanisms to revert to safer model versions",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Documentation of optimisation steps and their impacts",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "compression",
+        "distillation",
+        "robustness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-051",
+    "title": "Undocumented feature engineering creates interpretability gaps",
+    "category": "Model",
+    "sub_category": "Explainability",
+    "description": "Complex feature engineering pipelines transform raw data into model inputs without sufficient documentation. Stakeholders cannot easily understand what the model is using to make decisions. Impact includes weak interpretability and difficulty addressing concerns about specific inputs.",
+    "mitigations": [
+      {
+        "control_name": "Documentation of feature definitions and transformations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Version control and review of feature engineering code",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Mapping features back to human-understandable concepts",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular reviews of feature sets by domain experts",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "features",
+        "interpretability",
+        "documentation"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-052",
+    "title": "Lack of mechanisms for users to contest AI decisions",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "Users affected by AI-driven decisions have no clear way to challenge outcomes or request review. Their complaints may be handled ad hoc or ignored. Impact includes perceived unfairness, legal challenges, and erosion of trust.",
+    "mitigations": [
+      {
+        "control_name": "Formal processes for appeals and human review of AI decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Accessible communication channels for raising concerns",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking and analysis of contestation patterns",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Policy and model updates informed by contestation outcomes",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "GDPR"
+      ],
+      "tags": [
+        "contestability",
+        "rights",
+        "transparency"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-053",
+    "title": "Third-party plugins or tools expand AI attack surface",
+    "category": "Infrastructure",
+    "sub_category": "Supply chain",
+    "description": "AI platforms integrate external plugins and tools that have access to model outputs, inputs, or secrets. These components may contain vulnerabilities or misbehave. Impact includes data exfiltration, privilege escalation, and unexpected system interactions.",
+    "mitigations": [
+      {
+        "control_name": "Security review and approval of plugins and tool integrations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Principle-of-least-privilege for plugin permissions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of plugin activity and usage patterns",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rapid disablement and removal procedures for compromised plugins",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "plugins",
+        "extensions",
+        "supply-chain"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-054",
+    "title": "Misuse of real-time surveillance analytics for unrelated purposes",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "Real-time analytics on CCTV or sensor data are introduced for safety or operations but later repurposed for employee tracking or behaviour policing without appropriate safeguards. Impact includes privacy intrusion, chilling effects, and legal risk.",
+    "mitigations": [
+      {
+        "control_name": "Purpose limitation policies for surveillance analytics",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Governance review for any proposed change of use",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Auditing of queries and access to surveillance analytics",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rollback of secondary uses that lack proper justification",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "EU AI Act"
+      ],
+      "tags": [
+        "surveillance",
+        "purpose-limitation",
+        "workplace"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-055",
+    "title": "Underestimation of cumulative risk from multiple AI systems",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Risk assessments focus on individual AI systems without considering combined effects across multiple deployments. Interactions between systems can create higher systemic risk. Impact includes blind spots in oversight and unexpected emergent behaviours.",
+    "mitigations": [
+      {
+        "control_name": "Portfolio-level view of AI systems and their risk profiles",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "System-of-systems analysis for critical environments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for cross-system incident correlations",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Coordinated remediation plans across interacting systems",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "systemic-risk",
+        "portfolio",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-056",
+    "title": "Lack of clarity on shared responsibility with cloud AI providers",
+    "category": "Infrastructure",
+    "sub_category": "Supply chain",
+    "description": "Organisations assume that cloud AI providers fully manage security and compliance, overlooking their own obligations. Gaps emerge in areas such as data classification, access control, or monitoring. Impact includes unmitigated risks and disputes after incidents.",
+    "mitigations": [
+      {
+        "control_name": "Shared responsibility models documented for each AI service",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "RACI matrices covering customer and provider duties",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic reviews of controls at provider\u2013customer boundaries",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustments to internal controls or contracts based on reviews",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "cloud",
+        "shared-responsibility",
+        "contracts"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-057",
+    "title": "Inadequate protection of model secrets and parameters",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Model weights, hyperparameters, and configuration files are stored without strong protection, sometimes in shared repositories. Attackers or insiders can access and exfiltrate these assets. Impact includes IP loss and facilitation of targeted attacks.",
+    "mitigations": [
+      {
+        "control_name": "Encryption and access control for model repositories",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Separation of duties for managing sensitive model assets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Logging and monitoring of access to critical model files",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Incident response for suspected model theft",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "model-weights",
+        "IP",
+        "secrets"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-058",
+    "title": "Inconsistent retention and deletion policies for AI artifacts",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "Datasets, intermediate features, and model snapshots persist in storage long after their intended use, without clear retention schedules. Sensitive data may remain accessible unnecessarily. Impact includes increased breach exposure and non-compliance with data protection rules.",
+    "mitigations": [
+      {
+        "control_name": "Retention schedules for datasets and model artifacts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Automated deletion workflows for expired assets",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular inventory and clean-up of AI-related storage",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Alignment of retention policies with regulatory requirements",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "retention",
+        "deletion",
+        "storage"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-059",
+    "title": "Use of unsecured collaboration tools for sharing AI data and models",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Teams share data extracts, model files, and evaluation results via consumer-grade or unmanaged collaboration tools. Access is hard to audit or revoke. Impact includes data leakage, IP risk, and difficulty demonstrating control to auditors.",
+    "mitigations": [
+      {
+        "control_name": "Approved collaboration platforms with enterprise controls",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Policies prohibiting use of unmanaged tools for sensitive assets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for uploads of AI artifacts to unapproved services",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Migration of historical content from unmanaged to managed platforms",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "collaboration",
+        "shadow-IT",
+        "data-leakage"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-060",
+    "title": "Lack of training for incident responders on AI-specific issues",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Security and incident response teams are unfamiliar with AI-specific failure modes such as model poisoning, jailbreaks, or harmful outputs. They may mishandle or overlook relevant signals. Impact includes delayed containment, incomplete root cause analysis, and repeated incidents.",
+    "mitigations": [
+      {
+        "control_name": "Specialised training for incident responders on AI threats",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Inclusion of AI scenarios in incident response playbooks",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Exercises simulating AI-related incident handling",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Post-incident reviews incorporating AI governance teams",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "incident-response",
+        "training",
+        "AI-security"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-061",
+    "title": "Weak governance for open-source AI contributions",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Organisations consume or publish open-source AI models and code without clear contribution and review processes. Malicious or low-quality changes may be accepted unnoticed. Impact includes embedded vulnerabilities, licensing conflicts, and reputational damage.",
+    "mitigations": [
+      {
+        "control_name": "Defined contribution guidelines and review workflows",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Security and quality checks on incoming open-source updates",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "License compliance checks for third-party AI components",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Rollback mechanisms for problematic open-source updates",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "open-source",
+        "governance",
+        "supply-chain"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-062",
+    "title": "Insufficient consideration of children and vulnerable groups",
+    "category": "Societal",
+    "sub_category": "Safety",
+    "description": "AI systems are designed for general users but also reach children or other vulnerable groups without tailored safeguards. Content, recommendations, or profiling may be inappropriate or harmful. Impact includes heightened risk of exploitation, distress, or unfair treatment.",
+    "mitigations": [
+      {
+        "control_name": "Risk assessments explicitly covering vulnerable user groups",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Age-appropriate design and content controls",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for complaints and incidents involving vulnerable users",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustments or restrictions for use by vulnerable groups",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "children",
+        "vulnerable-users",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-063",
+    "title": "Opaque use of AI in public sector decision-making",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "Public authorities deploy AI to assist in decisions about benefits, policing, or services without clear disclosure or explanation. Citizens may not understand when AI is involved or how to challenge outcomes. Impact includes reduced trust in institutions and legal challenges.",
+    "mitigations": [
+      {
+        "control_name": "Public registers or notices for significant AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Accessible explanations of AI roles in decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Appeal mechanisms with human review",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Civil society consultation on sensitive public-sector AI uses",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "public-sector",
+        "transparency",
+        "fundamental-rights"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-064",
+    "title": "AI moderation errors suppress legitimate speech",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "Automated content moderation systems incorrectly flag or remove lawful content due to conservative thresholds or biased training data. Affected users cannot easily understand or contest decisions. Impact includes chilling effects on expression and user dissatisfaction.",
+    "mitigations": [
+      {
+        "control_name": "Calibration of moderation models with representative datasets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Appeal processes and human review for disputed moderation",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Transparent communication of moderation policies and rationale",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of false positive and false negative rates",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "content-moderation",
+        "free-speech",
+        "platforms"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-065",
+    "title": "AI-enabled microtargeting manipulates consumer choices",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "Advertising and recommendation systems use detailed profiling and optimisation to steer consumer decisions in ways that exploit cognitive biases. Users may be nudged into harmful or unsuitable choices. Impact includes consumer harm, regulatory scrutiny, and reputational risk.",
+    "mitigations": [
+      {
+        "control_name": "Policies limiting manipulation and exploitation in targeting criteria",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Transparency about personalised advertising practices",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Ability for users to opt out of certain targeting practices",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audit of targeting strategies for vulnerable groups",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "advertising",
+        "microtargeting",
+        "consumer-protection"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-066",
+    "title": "AI systems amplify existing cyber vulnerabilities in OT/ICS",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "AI components are introduced into operational technology and industrial control systems without addressing underlying cyber hygiene issues. Attackers can exploit both traditional and AI-specific weaknesses. Impact includes cascading failures in critical infrastructure.",
+    "mitigations": [
+      {
+        "control_name": "Baseline hardening of OT/ICS before AI integration",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Segmentation between AI components and critical control networks",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Joint testing of AI and OT/ICS security",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Incident response coordination across IT, OT, and AI teams",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "OT",
+        "ICS",
+        "critical-infrastructure"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-067",
+    "title": "Failure to track and manage AI technical debt",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Shortcuts in data cleaning, architecture, and tooling accumulate over multiple AI releases, but are not tracked as technical debt. Later changes become risky and expensive. Impact includes fragility, high maintenance costs, and difficulty implementing safety improvements.",
+    "mitigations": [
+      {
+        "control_name": "Technical debt registers for AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular reviews to prioritise debt reduction",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Allocation of capacity in roadmaps for refactoring",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Refactoring projects focused on high-risk debt items",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "technical-debt",
+        "maintenance",
+        "lifecycle"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-068",
+    "title": "Use of synthetic identities in AI training corrupts identity verification",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Synthetic or test identities leak into production identity datasets and are used to train verification models. Models may accept or generate non-existent identities. Impact includes fraud, errors in KYC processes, and confusion in customer records.",
+    "mitigations": [
+      {
+        "control_name": "Strict separation of test and production identity data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data validation rules to detect unrealistic or duplicate identities",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Periodic cleansing of identity datasets",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Monitoring for anomalies in identity verification outcomes",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "identity",
+        "KYC",
+        "data-quality"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-069",
+    "title": "Use of AI in access control decisions introduces brittleness",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "AI-based risk scoring influences or automates access decisions for users or devices. Misclassifications or model drift can cause legitimate access to be denied or malicious access to be granted. Impact includes service disruption, security incidents, and user frustration.",
+    "mitigations": [
+      {
+        "control_name": "Clear thresholds and fallback mechanisms for access decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of false positive and false negative rates in access control",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Human override capabilities for critical access decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Model updates and rule adjustments based on observed errors",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 27001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "access-control",
+        "risk-based-auth",
+        "drift"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-070",
+    "title": "Inadequate red-teaming of high-impact AI systems",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "High-impact AI systems, such as those affecting safety or rights, are not systematically challenged via structured red-teaming. Many failure modes remain unidentified before deployment. Impact includes unanticipated harmful behaviours and weak evidence of due diligence.",
+    "mitigations": [
+      {
+        "control_name": "Formal red-teaming programmes for critical AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of internal and external experts to design adversarial tests",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking and remediation of issues found in red-teaming",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Periodic re-testing after major model updates",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "red-teaming",
+        "safety",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-071",
+    "title": "Lack of clear communication on AI-generated vs human content",
+    "category": "Societal",
+    "sub_category": "Transparency",
+    "description": "Users consume content that is partly or fully generated by AI without clear labelling. They may assume human authorship and misinterpret reliability or authenticity. Impact includes confusion, trust erosion, and increased susceptibility to misinformation.",
+    "mitigations": [
+      {
+        "control_name": "Labelling of AI-generated content where appropriate",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User education on how to interpret AI-generated material",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audits of labelling consistency across platforms",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Improvements to labelling schemes based on user feedback",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "labelling",
+        "transparency",
+        "media"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-072",
+    "title": "Environmental constraints ignored in AI deployment planning",
+    "category": "Societal",
+    "sub_category": "Safety",
+    "description": "Organisations deploy resource-intensive AI models in locations with constrained power or cooling infrastructure. Peak loads may exceed sustainable capacity. Impact includes service instability, higher emissions, and potential regulatory criticism.",
+    "mitigations": [
+      {
+        "control_name": "Infrastructure capacity assessments for significant AI workloads",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Load management and scheduling to reduce peaks",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of energy use and environmental impact",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Migration to more efficient architectures or locations",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "environment",
+        "capacity-planning",
+        "deployment"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-073",
+    "title": "Poor integration of AI logs into central security monitoring",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "AI-specific logs and metrics are stored separately from core SIEM and security monitoring platforms. Security teams lack visibility into AI-related anomalies. Impact includes delayed detection of AI-enabled attacks and incomplete forensic records.",
+    "mitigations": [
+      {
+        "control_name": "Integration of AI telemetry into central logging platforms",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Correlation rules including AI events in security analytics",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Playbooks referencing AI logs during investigations",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular validation that AI logs are complete and ingested",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "SIEM",
+        "logging",
+        "observability"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-074",
+    "title": "Unclear legal basis for automated decision-making",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Organisations deploy AI to make or significantly influence decisions about individuals without verifying whether applicable law permits such automation. Requirements for safeguards or consent are not addressed. Impact includes legal challenges and regulatory sanctions.",
+    "mitigations": [
+      {
+        "control_name": "Legal analysis of automated decision-making rules",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documentation of legal bases and safeguards per use case",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic re-evaluation as laws and guidance evolve",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustments to system design or processes to meet legal expectations",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "EU AI Act"
+      ],
+      "tags": [
+        "automated-decision-making",
+        "lawful-basis",
+        "compliance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-075",
+    "title": "Lack of clarity over data controller and processor roles in AI",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Multiple parties participate in AI systems, such as cloud providers, integrators, and customers, but data protection roles and responsibilities are not clearly defined. Confusion arises over who must meet obligations and handle data subject rights. Impact includes compliance gaps and disputes.",
+    "mitigations": [
+      {
+        "control_name": "Role mapping for controller, joint controller, and processor functions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Contracts clarifying data protection responsibilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic review of role allocations as services evolve",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustments to contracts and processes when gaps are identified",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "controller-processor",
+        "contracts",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-076",
+    "title": "Data subject rights processes not adapted for AI systems",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Procedures for access, rectification, or deletion requests are designed for traditional databases and do not account for AI training data and models. Organisations struggle to respond when individuals exercise their rights regarding AI. Impact includes non-compliance and user dissatisfaction.",
+    "mitigations": [
+      {
+        "control_name": "Extension of rights-handling procedures to cover AI training data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documentation of what can and cannot be done regarding models",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking of AI-related rights requests and outcomes",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Technical measures to minimise reliance on personal data in models",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR"
+      ],
+      "tags": [
+        "DSAR",
+        "rights",
+        "training-data"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-077",
+    "title": "Insufficient alignment of AI risk appetite with enterprise risk appetite",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "AI teams implicitly accept higher levels of technical or ethical risk than the organisation's overall risk appetite allows. Decisions about trade-offs are not escalated. Impact includes misaligned exposures and surprises for senior management or the board.",
+    "mitigations": [
+      {
+        "control_name": "Definition of AI-specific risk appetite linked to enterprise appetite",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Governance processes for approving exceptions and high-risk projects",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic reporting of AI risk posture to senior management",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Re-alignment of AI practices when mismatches are identified",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "risk-appetite",
+        "governance",
+        "reporting"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-078",
+    "title": "Use of AI to bypass internal policies or controls",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Employees use AI tools to generate content, code, or decisions that effectively circumvent established policies or manual control checks. Management may be unaware of the extent of this use. Impact includes policy violations, security gaps, and compliance issues.",
+    "mitigations": [
+      {
+        "control_name": "Policies clarifying acceptable and prohibited AI uses",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for AI-generated artefacts in high-risk workflows",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Awareness campaigns on consequences of policy bypass",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Disciplinary and remediation actions after detected misuse",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "policy-bypass",
+        "shadow-AI",
+        "compliance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-079",
+    "title": "AI use in safety-critical systems lacks independent validation",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "AI components in safety-critical contexts, such as healthcare or transport, are validated only by the development teams. Independent safety engineers or regulators do not review performance claims. Impact includes underestimation of safety risks and potential catastrophic failures.",
+    "mitigations": [
+      {
+        "control_name": "Independent safety validation for high-criticality AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Compliance with domain-specific safety standards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Ongoing safety monitoring and incident reporting",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "System redesign or removal of AI components when unsafe",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "safety-critical",
+        "validation",
+        "regulation"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-080",
+    "title": "Cross-border AI deployments overlook local legal requirements",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "AI systems developed in one jurisdiction are rolled out globally without adapting to differing legal and regulatory frameworks. Obligations around data, rights, or sector-specific rules may be missed. Impact includes local non-compliance and enforcement risk.",
+    "mitigations": [
+      {
+        "control_name": "Jurisdictional mapping for AI deployments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Local legal review before activation in new regions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of legal changes in key markets",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Regional configuration or restriction of AI features as needed",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "GDPR"
+      ],
+      "tags": [
+        "cross-border",
+        "jurisdiction",
+        "compliance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-081",
+    "title": "AI-generated legal or medical content is mistaken for professional advice",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Users interpret AI-generated legal or medical information as professional advice, despite disclaimers or limitations. They may act without consulting qualified experts. Impact includes personal harm, financial loss, and potential liability for the provider.",
+    "mitigations": [
+      {
+        "control_name": "Prominent disclaimers and scope limitations in high-risk domains",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Design that nudges users to seek professional confirmation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Restrictions on certain answer types or recommendations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for misuse in high-risk use cases",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "healthcare",
+        "legal",
+        "decision-support"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-082",
+    "title": "Unclear escalation paths for AI-related complaints",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Users and employees encountering issues with AI systems are unsure where to report problems or concerns. Complaints may be lost or handled inconsistently. Impact includes slow remediation and missed opportunities to improve systems.",
+    "mitigations": [
+      {
+        "control_name": "Defined channels for AI-related feedback and complaints",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Assignment of teams to triage and respond to AI issues",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tracking and analysis of complaint trends",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Process improvements driven by complaint insights",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "complaints",
+        "governance",
+        "feedback"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-083",
+    "title": "Complex AI documentation is unusable for non-experts",
+    "category": "Governance",
+    "sub_category": "Documentation",
+    "description": "Technical documentation for AI systems is written in jargon-heavy language and scattered across tools. Non-specialist stakeholders cannot understand capabilities, risks, or controls. Impact includes weak oversight, misaligned expectations, and difficulty in audits.",
+    "mitigations": [
+      {
+        "control_name": "Creation of layered documentation for different audiences",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Documentation standards emphasising clarity and structure",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic usability testing of key AI documents",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Refinement of documentation based on stakeholder feedback",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "documentation",
+        "explainability",
+        "stakeholders"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-084",
+    "title": "Inadequate handling of multilingual personal data and consent",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Consent notices, privacy information, and choices related to AI are only available in a subset of languages, while AI systems process data from users speaking many languages. Users may not be properly informed. Impact includes invalid consent and regulatory risk.",
+    "mitigations": [
+      {
+        "control_name": "Localisation of privacy notices and consent flows",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Consistency checks between AI data usage and disclosed purposes",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Mechanisms to manage consent preferences across languages",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Remediation when gaps in informed consent are identified",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR"
+      ],
+      "tags": [
+        "consent",
+        "localisation",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-085",
+    "title": "AI recommendations undermine human team dynamics",
+    "category": "Societal",
+    "sub_category": "Labour & economic impact",
+    "description": "AI tools are introduced into collaborative workflows without considering their impact on team communication and trust. Team members may defer to AI or feel undermined by automated evaluations. Impact includes reduced cohesion, morale issues, and productivity loss.",
+    "mitigations": [
+      {
+        "control_name": "Change management and communication around AI introduction",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Design of AI tools that support rather than replace collaboration",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Surveys and qualitative assessments of team impact",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustments to AI role based on social impact findings",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "workplace",
+        "collaboration",
+        "HITL"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-086",
+    "title": "Withdrawal of AI services leaves unsupported dependency",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "Organisations rely on external AI APIs or models that may be deprecated or withdrawn by providers. Alternative options or migration plans are not prepared. Impact includes sudden functionality loss and service disruption.",
+    "mitigations": [
+      {
+        "control_name": "Assessment of vendor lock-in and exit options before adoption",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Abstracted interfaces enabling replacement of providers",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring provider roadmaps and deprecation notices",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Contingency plans for rapid migration to alternative solutions",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "vendor-lock-in",
+        "resilience",
+        "APIs"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-087",
+    "title": "Inadequate segregation of test and production AI environments",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Test environments share infrastructure, credentials, or data with production AI systems. Vulnerabilities in test setups can be used to reach production resources. Impact includes data breaches and unauthorised changes to live models.",
+    "mitigations": [
+      {
+        "control_name": "Network and access separation between test and production",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of synthetic or masked data in test environments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular security testing of non-production environments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Hardening and clean-up of legacy test systems",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 27001",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "environments",
+        "segregation",
+        "testing"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-088",
+    "title": "Data minimisation not applied to feature selection",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "Feature sets include numerous attributes that are marginal or irrelevant for the model's task, including sensitive attributes or proxies. This increases privacy risk and potential for bias. Impact includes unnecessary data exposure and scrutiny from regulators.",
+    "mitigations": [
+      {
+        "control_name": "Feature selection processes that incorporate data minimisation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Review of feature sets by privacy and domain experts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Removal or masking of unnecessary attributes",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Periodic reassessment of feature necessity",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "data-minimisation",
+        "features",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-089",
+    "title": "AI experimentation on live users without proper consent",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "A/B tests or online learning mechanisms change AI behaviour for subsets of users without clear notice or consent. Users may be exposed to higher risks or degraded experiences. Impact includes ethical concerns, complaints, and regulatory risk.",
+    "mitigations": [
+      {
+        "control_name": "Ethical review of AI experiments affecting users",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Clear communication about experimentation where appropriate",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limits on experimentation in high-risk contexts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for negative outcomes during experiments",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "experimentation",
+        "A/B-testing",
+        "ethics"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-090",
+    "title": "Use of AI in disciplinary or performance decisions without safeguards",
+    "category": "Societal",
+    "sub_category": "Labour & economic impact",
+    "description": "AI tools score employee performance or detect policy violations, and these outputs are used directly for sanctions or negative evaluations. Errors or biases may go unchallenged. Impact includes unfair treatment, labour disputes, and reputational harm.",
+    "mitigations": [
+      {
+        "control_name": "Prohibition of fully automated punitive decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Human review and contextual assessment before disciplinary action",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audits of accuracy and fairness of workplace AI tools",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Appeal procedures for employees affected by AI-informed decisions",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "GDPR"
+      ],
+      "tags": [
+        "workplace",
+        "discipline",
+        "fairness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-091",
+    "title": "Insufficient safeguards for biometric data used in AI",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "AI systems process biometric data such as faces, voices, or fingerprints without applying heightened security and governance. Breaches or misuse of biometric data are particularly harmful. Impact includes irreversible privacy harm and strong regulatory response.",
+    "mitigations": [
+      {
+        "control_name": "Classification of biometrics as highly sensitive data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Strong encryption, access control, and audit logging for biometric stores",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular security assessments of biometric processing",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Minimisation and deletion practices tailored to biometric data",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "biometric",
+        "sensitive-data",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-092",
+    "title": "Non-transparent aggregation of multiple AI signals in decisions",
+    "category": "Model",
+    "sub_category": "Explainability",
+    "description": "Decisions are based on combinations of outputs from several AI models, but the contribution of each is not documented or explainable. Users and auditors cannot understand why a particular outcome occurred. Impact includes reduced accountability and difficulty correcting errors.",
+    "mitigations": [
+      {
+        "control_name": "Architecture documentation for ensembles and multi-model decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Techniques to attribute influence of each model or feature",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Provision of composite explanations understandable to stakeholders",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Review of complex decision pipelines by governance bodies",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "ensembles",
+        "explainability",
+        "traceability"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-093",
+    "title": "AI models rely on unstable third-party data sources",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Critical AI models depend on external data feeds or scrapes with variable quality or availability. Changes or failures in these sources degrade model performance. Impact includes unpredictable behaviour and service disruption.",
+    "mitigations": [
+      {
+        "control_name": "Assessment of reliability and contracts for third-party data sources",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Buffering, caching, or fallback mechanisms for data unavailability",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring data feed quality and timeliness",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rapid reconfiguration to alternative sources when needed",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "data-feeds",
+        "third-party",
+        "reliability"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-094",
+    "title": "Insufficiently robust anonymisation of training data",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Datasets are considered anonymised based on simple masking, but re-identification remains possible through linkage or inference. These datasets are then used broadly without safeguards. Impact includes hidden privacy risks and regulatory disputes over anonymisation claims.",
+    "mitigations": [
+      {
+        "control_name": "Use of robust anonymisation or pseudonymisation techniques",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Re-identification risk assessments by independent experts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limitations on sharing and reuse of quasi-anonymised data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Reclassification of data and controls if anonymisation is found inadequate",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "anonymisation",
+        "pseudonymisation",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-095",
+    "title": "AI used to generate deceptive user interfaces (dark patterns)",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "Designers use AI to optimise interface wording and layout for short-term engagement or revenue, resulting in dark patterns that mislead users. People may consent to tracking or purchases they do not understand. Impact includes consumer harm and regulatory enforcement.",
+    "mitigations": [
+      {
+        "control_name": "Ethics and UX review for AI-assisted interface optimisation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Guidelines prohibiting manipulative design patterns",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User testing focused on comprehension and informed choice",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Redesign of problematic flows and communication to users",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "dark-patterns",
+        "UX",
+        "consumer-protection"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-096",
+    "title": "Non-resilient AI pipelines fail under peak load",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "AI services and pipelines are sized for average load and lack auto-scaling or graceful degradation mechanisms. Peak traffic events cause timeouts, errors, and cascading failures. Impact includes outages and user dissatisfaction.",
+    "mitigations": [
+      {
+        "control_name": "Capacity planning and stress testing for AI workloads",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Auto-scaling and load balancing for model serving",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Graceful degradation strategies for non-critical features",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Post-incident tuning based on observed peak patterns",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 27001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "scalability",
+        "resilience",
+        "operations"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-097",
+    "title": "Delayed patching of AI platform vulnerabilities",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "Underlying AI frameworks, libraries, or serving platforms receive security updates slowly. Organisations treat them as static components and delay patching. Impact includes exposure to known vulnerabilities and exploitable weaknesses.",
+    "mitigations": [
+      {
+        "control_name": "Vulnerability management covering AI-specific components",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Dependency tracking for AI frameworks and libraries",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular patch cycles and emergency patch procedures",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Monitoring for exploit attempts targeting AI components",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "patching",
+        "libraries",
+        "vulnerabilities"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-098",
+    "title": "Unclear ownership of AI training and evaluation datasets",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "Datasets used for AI training and evaluation are managed informally without named owners. Decisions about changes, sharing, or deletion lack accountability. Impact includes inconsistent quality, uncontrolled access, and governance gaps.",
+    "mitigations": [
+      {
+        "control_name": "Assignment of data owners for each key AI dataset",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data stewardship roles and responsibilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data governance reviews covering ownership and access",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Formalisation of ownership for legacy datasets",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "data-ownership",
+        "governance",
+        "datasets"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-099",
+    "title": "AI model performance depends on sensitive attribute proxies",
+    "category": "Model",
+    "sub_category": "Bias & fairness",
+    "description": "Even when sensitive attributes are removed, models rely heavily on proxies such as postcode or income level. These proxies reproduce disparate impact. Impact includes unfair outcomes and regulatory scrutiny for indirect discrimination.",
+    "mitigations": [
+      {
+        "control_name": "Analysis of feature importance for potential sensitive proxies",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Fairness-aware model design and constraints",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Policy review of acceptable vs unacceptable proxy use",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Model retraining with constrained or transformed features",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "proxies",
+        "fairness",
+        "disparate-impact"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-100",
+    "title": "Inconsistent documentation of AI incidents and near misses",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Events where AI systems caused harm, errors, or near misses are documented inconsistently or not at all. Lessons are not shared across teams. Impact includes repeated mistakes and slow organisational learning.",
+    "mitigations": [
+      {
+        "control_name": "Standardised AI incident and near-miss reporting templates",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Central repository for AI incident records",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Cross-team reviews of incidents and corrective actions",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Integration of incident insights into training and design guidelines",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "incidents",
+        "near-misses",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-101",
+    "title": "AI-assisted data discovery reveals hidden sensitive data",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "AI search and classification tools make it easier for staff to locate documents, logs, and messages containing sensitive or personal data that were previously obscure. This can inadvertently increase access to information beyond what users should see. Impact includes privacy violations and internal data leakage.",
+    "mitigations": [
+      {
+        "control_name": "Access control enforcement on AI search indices",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data classification and tagging integrated with AI search",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of access to sensitive search results",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Removal or masking of high-risk content from broad search indices",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "search",
+        "data-discovery",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-102",
+    "title": "Inaccurate entity resolution by AI causes record linkage errors",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "AI-based entity resolution merges or splits records related to individuals, companies, or devices incorrectly. Decisions are then made on the basis of erroneous aggregated profiles. Impact includes service errors, privacy breaches, and compliance issues in regulated sectors.",
+    "mitigations": [
+      {
+        "control_name": "Quality thresholds and human review for high-impact merges",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audit trails for entity resolution decisions",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Correction workflows for wrongly merged or split entities",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular performance evaluation on labelled resolution datasets",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "entity-resolution",
+        "data-linkage",
+        "data-quality"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-103",
+    "title": "LLM context windows leak data between users or sessions",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Poor isolation of conversation histories or context windows allows information from one user session to appear in another user's prompts or outputs. Shared system-level context may also contain sensitive data. Impact includes confidentiality breaches and loss of trust in the AI service.",
+    "mitigations": [
+      {
+        "control_name": "Session isolation and strict scoping of conversation context",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Testing for cross-session data leakage in LLM deployments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Controls to avoid storing sensitive data in system prompts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Incident response playbooks for cross-session leakage",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "LLM",
+        "session-isolation",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-104",
+    "title": "Data augmentation introduces unrealistic patterns",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Aggressive data augmentation techniques create training samples that do not reflect real-world distributions. Models may learn artefacts or unrealistic correlations. Impact includes unpredictable performance when deployed and difficulty diagnosing errors.",
+    "mitigations": [
+      {
+        "control_name": "Review of augmentation strategies by domain experts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limiting augmentation in sensitive or safety-critical applications",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Validation of augmented datasets against real-world samples",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Retraining with adjusted augmentation when issues appear",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "augmentation",
+        "training-data",
+        "robustness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-105",
+    "title": "Lack of robustness to distributional shift in safety-critical AI",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Safety-critical AI systems perform adequately in training and test data conditions but degrade significantly under moderate distributional shifts. Real-world changes in environment or user population are not considered. Impact includes safety incidents and regulatory consequences.",
+    "mitigations": [
+      {
+        "control_name": "Stress testing with simulated distribution shifts",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Online monitoring for shifts in input distributions",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Fail-safe mechanisms when input conditions are out of range",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Model retraining or redesign triggered by shift detection",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "distribution-shift",
+        "safety-critical",
+        "robustness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-106",
+    "title": "Insufficient defence against membership inference attacks",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Attackers can infer whether specific records were part of a model's training dataset by analysing outputs. Sensitive membership information, such as participation in a trial, may be revealed. Impact includes privacy breaches and regulatory risk.",
+    "mitigations": [
+      {
+        "control_name": "Regularisation and privacy-preserving training techniques",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limiting exposure of confidence scores and detailed probabilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Membership inference testing as part of security evaluations",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model redesign or retraining when high leakage is found",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "membership-inference",
+        "privacy",
+        "attacks"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-107",
+    "title": "Lack of calibrated uncertainty estimates in high-stakes predictions",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Models output point predictions or scores without reliable uncertainty estimates. Users cannot distinguish between confident and uncertain predictions. Impact includes overconfidence in fragile predictions and poor decision-making in high-stakes contexts.",
+    "mitigations": [
+      {
+        "control_name": "Use of models and methods that provide calibrated uncertainty",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User interfaces that surface uncertainty levels clearly",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of incidents linked to misinterpreted confidence",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Adjustment of thresholds and user guidance based on experience",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "uncertainty",
+        "calibration",
+        "decision-support"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-108",
+    "title": "Overuse of general-purpose models where narrow models are safer",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "General-purpose AI models with broad capabilities are used for tasks where simpler, narrowly scoped models would be more predictable and easier to validate. This increases complexity and risk unnecessarily. Impact includes harder assurance and potential unforeseen behaviours.",
+    "mitigations": [
+      {
+        "control_name": "Model selection guidance favouring appropriate complexity",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Design reviews questioning use of general-purpose models",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Comparative evaluation of general vs narrow models for key tasks",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Migration to narrower models where risk reduction is clear",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "model-choice",
+        "scope",
+        "safety"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-109",
+    "title": "Tool-use agents perform unsafe multi-step actions",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Autonomous or semi-autonomous AI agents that can call tools or APIs perform multi-step sequences that have not been fully anticipated. Chained actions may cause financial harm, data loss, or security issues. Impact includes difficult-to-foresee failures and incident complexity.",
+    "mitigations": [
+      {
+        "control_name": "Capability scoping and limits on agent autonomy",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Human approval for high-impact actions or plans",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Simulation and testing of multi-step plans in sandboxed environments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Kill-switches and rate limits on agent-initiated actions",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "agents",
+        "tool-use",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-110",
+    "title": "Model monitoring ignores fairness and rights metrics",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Post-deployment monitoring focuses primarily on technical performance and latency, while fairness and rights-related indicators are not tracked. Harms to particular groups may grow unnoticed. Impact includes undetected discrimination and regulatory risk.",
+    "mitigations": [
+      {
+        "control_name": "Inclusion of fairness and rights metrics in monitoring dashboards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Thresholds and alerts for fairness-related indicators",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular governance reviews of fairness metrics",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Model or policy changes when fairness issues arise",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "monitoring",
+        "fairness",
+        "rights"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-111",
+    "title": "AI lifecycle not integrated with existing change management",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Changes to models, datasets, and prompts happen outside the formal change management process used for other IT systems. Risk assessments and approvals may be skipped. Impact includes untracked changes and higher likelihood of introducing regressions.",
+    "mitigations": [
+      {
+        "control_name": "Integration of AI artefacts into standard change management workflows",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Change records linking model versions to approvals and tests",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audits of AI changes against change management policies",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation for changes introduced outside authorised processes",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "change-management",
+        "lifecycle",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-112",
+    "title": "AI security responsibilities fragmented across teams",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Security responsibilities for AI systems are split between data science, IT, and security teams without clear coordination. Gaps in threat modelling, testing, and monitoring emerge. Impact includes unaddressed vulnerabilities and confusion during incidents.",
+    "mitigations": [
+      {
+        "control_name": "Definition of RACI for AI security responsibilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Joint security reviews involving all relevant teams",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular coordination meetings on AI security posture",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Process improvements based on incident learnings",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "security",
+        "RACI",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-113",
+    "title": "AI vendor risk not integrated into third-party risk management",
+    "category": "Governance",
+    "sub_category": "Third-party",
+    "description": "AI-specific risks such as model transparency, safety, and data governance are not considered in vendor risk assessments. Traditional IT questionnaires miss key AI aspects. Impact includes dependence on vendors with weak AI controls.",
+    "mitigations": [
+      {
+        "control_name": "AI-specific due diligence questions for vendors",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Assessment of vendor compliance with AI standards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Performance and incident monitoring for AI vendors",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation requirements or offboarding for high-risk vendors",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "third-party",
+        "vendor-risk",
+        "outsourcing"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-114",
+    "title": "Lack of AI-specific KPIs for board-level oversight",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Senior leadership receives limited or overly technical information about AI risks and performance. Without clear KPIs, they cannot exercise effective oversight. Impact includes strategic blind spots and poor accountability.",
+    "mitigations": [
+      {
+        "control_name": "Definition of board-level AI risk and performance indicators",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular reporting to the board on AI risk posture",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Review and refinement of KPIs based on board feedback",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Escalation mechanisms for AI issues exceeding risk appetite",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "board",
+        "reporting",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-115",
+    "title": "AI ethics principles not translated into concrete controls",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Organisations publish high-level AI ethics principles but fail to map them to specific requirements, controls, and processes. Implementation is left to ad hoc initiatives. Impact includes ethics-washing accusations and inconsistent practice.",
+    "mitigations": [
+      {
+        "control_name": "Translation of principles into policy requirements and standards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Control libraries mapped to each principle",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Audits of adherence to ethics-derived controls",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Continuous improvement based on audit and stakeholder feedback",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "ethics",
+        "principles",
+        "controls"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-116",
+    "title": "AI security tools generate alert overload",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "AI-driven security analytics produce large numbers of alerts with insufficient prioritisation. Security teams experience fatigue and may miss critical events. Impact includes ineffective monitoring and increased breach detect-time.",
+    "mitigations": [
+      {
+        "control_name": "Tuning of AI-driven detection rules and thresholds",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Triage processes with risk-based prioritisation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Feedback loops from analysts to improve models",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Metrics on alert volumes vs. true positive rates",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "SOC",
+        "alert-fatigue",
+        "security-analytics"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-117",
+    "title": "AI-based anomaly detection misunderstands new business patterns",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "Anomaly detection models flag legitimate new business activities as suspicious because training data did not include them. Excessive false positives lead to friction and potential disabling of controls. Impact includes operational disruption and reduced security if models are ignored.",
+    "mitigations": [
+      {
+        "control_name": "Change-aware training and retraining of anomaly detectors",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Feedback mechanisms from operations teams to tune models",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Layered detection combining AI and rule-based methods",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring false-positive rates and model impact on workflows",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "anomaly-detection",
+        "operations",
+        "false-positives"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-118",
+    "title": "AI capabilities used to bypass geographic or content restrictions",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "Users employ AI tools such as translation, summarisation, or content rewriting to circumvent geographic blocking or content restrictions. This can undermine regulatory or contractual controls. Impact includes legal risk and conflicts with platform obligations.",
+    "mitigations": [
+      {
+        "control_name": "Policies governing acceptable use related to restricted content",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Detection of patterns associated with bypassing restrictions",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Controls limiting AI assistance for clearly restricted material",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "User education on legal and policy constraints",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "geo-restrictions",
+        "content",
+        "policy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-119",
+    "title": "Lack of AI literacy among key stakeholders",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Managers, legal teams, and other decision-makers lack basic understanding of AI capabilities and limitations. They may overestimate benefits, underestimate risks, or fail to ask critical questions. Impact includes poor strategic decisions and shallow oversight.",
+    "mitigations": [
+      {
+        "control_name": "AI literacy training programmes for non-technical stakeholders",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Tailored briefings on AI for specific roles (e.g. legal, compliance)",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic refreshers as technology and regulation evolve",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Inclusion of AI topics in board and leadership agendas",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "training",
+        "literacy",
+        "governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-120",
+    "title": "Use of synthetic media damages evidence chains",
+    "category": "Societal",
+    "sub_category": "Safety",
+    "description": "Wide availability of synthetic media makes it harder to trust audio, video, or image evidence in investigations or legal contexts. Bad actors can claim real evidence is fake or vice versa. Impact includes challenges for law enforcement, courts, and internal investigations.",
+    "mitigations": [
+      {
+        "control_name": "Adoption of provenance and authenticity frameworks for critical media",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of forensic tools to assess media authenticity",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Policies for handling and verifying digital evidence",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Training investigators and legal teams on synthetic media risks",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "synthetic-media",
+        "evidence",
+        "forensics"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-121",
+    "title": "Synthetic data introduces hidden biases into models",
+    "category": "Data",
+    "sub_category": "Data quality",
+    "description": "Synthetic data generators trained on biased or incomplete real datasets replicate those biases in ostensibly anonymous data. This biased synthetic data is then used for training or testing, giving a false sense of safety. Impact includes embedding structural unfairness in models and weakening fairness evaluations.",
+    "mitigations": [
+      {
+        "control_name": "Validation of synthetic data distributions against real-world demographics",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Fairness testing on models trained with synthetic data",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Iterative improvement of data generation methods",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "synthetic-data",
+        "bias",
+        "fairness"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-122",
+    "title": "Unanticipated retention of chat and prompt logs",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Interactive AI systems store user prompts and conversations longer than necessary for service provision or troubleshooting. These logs may contain sensitive or confidential information that remains discoverable. Impact includes privacy violations, legal exposure, and user distrust.",
+    "mitigations": [
+      {
+        "control_name": "Prompt log retention policies with strict limits",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Configurable privacy modes and opt-outs for logging",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Automated truncation and pseudonymisation of logs",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Purge and remediation procedures on discovery of over-retention",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "GDPR"
+      ],
+      "tags": [
+        "logging",
+        "LLM",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-123",
+    "title": "Unintended training on confidential enterprise data",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Enterprise documents or source code are uploaded into AI tools that use inputs to improve generic public models by default. Sensitive information can then leak through model outputs to other customers. Impact includes IP loss, contractual breaches, and regulatory issues.",
+    "mitigations": [
+      {
+        "control_name": "Default opt-out from vendor model training on enterprise data",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Enterprise-approved AI tools with contractual data-use limits",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Data loss prevention monitoring on AI tool usage",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Contract renegotiation and vendor offboarding playbooks",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "enterprise-data",
+        "training",
+        "vendor"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-124",
+    "title": "Model collapse from recursive training on generated content",
+    "category": "Model",
+    "sub_category": "Lifecycle management",
+    "description": "Generative models are retrained on their own outputs or heavily AI-generated corpora, reducing diversity and quality over time. This feedback loop leads to degraded performance, mode collapse, and amplification of artifacts. Impact includes unreliable outputs and reduced value of deployed AI systems.",
+    "mitigations": [
+      {
+        "control_name": "Controls to label and filter AI-generated data during training",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Diversity metrics and monitoring of training corpora",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Periodic refresh using high-quality human-generated data",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "model-collapse",
+        "generative-AI",
+        "lifecycle"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-125",
+    "title": "Prompt injection compromises external tool use",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Large language models that can call external tools or browse the web are manipulated via crafted prompts. The model executes unintended tool calls, accesses sensitive resources, or exfiltrates data. Impact includes data breaches, integrity loss, and financial damage.",
+    "mitigations": [
+      {
+        "control_name": "Strict tool permission scoping and allowlists",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Parsing and validation of tool invocation arguments",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Runtime monitoring and anomaly detection on tool usage",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Tool sandboxing and revocation mechanisms",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "LLM",
+        "prompt-injection",
+        "tool-calls"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-126",
+    "title": "LLM-generated code introduces security vulnerabilities",
+    "category": "Model",
+    "sub_category": "Safety",
+    "description": "Developers rely on AI-generated code snippets that follow insecure patterns or omit necessary checks. These vulnerabilities are propagated into production systems without proper review. Impact includes exploitable security flaws, data breaches, and service outages.",
+    "mitigations": [
+      {
+        "control_name": "Secure coding guidelines specifically addressing AI-generated code",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Mandatory human review and code scanning for AI-generated contributions",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Developer training on limitations of code-generation tools",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Patch management process for vulnerabilities from AI-generated code",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "code-generation",
+        "vulnerabilities",
+        "DevSecOps"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-127",
+    "title": "Adversarial text causes content filters to fail",
+    "category": "Model",
+    "sub_category": "Robustness",
+    "description": "Attackers craft obfuscated text, homoglyphs, or encoding tricks to bypass toxicity or abuse filters in language models. Harmful content reaches end users despite safety layers. Impact includes online harm, reputational damage, and regulatory scrutiny for inadequate safeguards.",
+    "mitigations": [
+      {
+        "control_name": "Ensemble filtering approaches combining multiple detection methods",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Adversarial training on obfuscated harmful content",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Continuous red-teaming against content filters",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Rapid deployment of improved filter models after new attack patterns",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "content-moderation",
+        "adversarial",
+        "toxicity"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-128",
+    "title": "Model drift reduces performance over time",
+    "category": "Model",
+    "sub_category": "Lifecycle management",
+    "description": "The data distribution in production evolves away from the training distribution, but monitoring is weak. Model predictions become less accurate or systematically biased without being noticed. Impact includes degraded service quality, hidden safety issues, and undetected unfairness.",
+    "mitigations": [
+      {
+        "control_name": "Monitoring of input and output distributions for drift",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Scheduled performance evaluations on fresh labelled data",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Retraining or model replacement based on drift thresholds",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Feedback loops to capture user corrections",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "drift",
+        "monitoring",
+        "MLOps"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-129",
+    "title": "Inadequate rate limiting exposes AI APIs to abuse",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Public or partner AI APIs lack effective rate limiting or quotas. Attackers can flood endpoints with traffic, causing denial of service, or perform large-scale model extraction attempts. Impact includes outages, performance degradation, and leakage of model behaviour.",
+    "mitigations": [
+      {
+        "control_name": "API rate limits and quotas based on client identity",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Abuse detection for anomalous query patterns",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Emergency throttling and blocking mechanisms",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Tiered access with stronger controls on sensitive capabilities",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "API",
+        "rate-limiting",
+        "abuse"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-130",
+    "title": "Misconfigured AI infrastructure exposes management interfaces",
+    "category": "Infrastructure",
+    "sub_category": "Access control",
+    "description": "Admin consoles and orchestration panels for AI platforms are deployed with default credentials or open network access. Attackers gain control over training jobs, models, and data flows. Impact includes data theft, sabotage, and insertion of malicious models.",
+    "mitigations": [
+      {
+        "control_name": "Secure configuration baselines and hardening guides for AI platforms",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Access restricted via VPN or zero-trust network",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular configuration reviews and penetration testing",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Incident response runbooks for compromised admin interfaces",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "ISO/IEC 27001"
+      ],
+      "tags": [
+        "infrastructure",
+        "admin",
+        "misconfiguration"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-131",
+    "title": "Third-party model hosting lacks sufficient security assurances",
+    "category": "Infrastructure",
+    "sub_category": "Supply chain",
+    "description": "Organisations deploy models on external hosting platforms without confirming security certifications, logging practices, or incident response capabilities. Breaches at the provider can compromise models and data. Impact includes shared responsibility confusion and regulatory exposure.",
+    "mitigations": [
+      {
+        "control_name": "Vendor due diligence for AI hosting providers",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Contractual SLAs covering security and incident notification",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic third-party security assessments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Exit strategies and data repatriation procedures",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "vendor",
+        "hosting",
+        "supply-chain"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-132",
+    "title": "Telemetry gaps hinder detection of AI-related incidents",
+    "category": "Infrastructure",
+    "sub_category": "Monitoring & logging",
+    "description": "AI components are insufficiently instrumented, lacking structured logs or metrics on inputs, outputs, and key decisions. Suspicious behaviour or failures cannot be detected or investigated quickly. Impact includes prolonged incidents, incomplete forensics, and weak audit trails.",
+    "mitigations": [
+      {
+        "control_name": "Standardised logging schemas for AI services",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Centralised collection and correlation of AI telemetry",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Runbooks for investigating anomalous AI behaviour",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Regular validation of logging coverage against risk scenarios",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "logging",
+        "observability",
+        "incident-response"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-133",
+    "title": "Lack of clear AI risk ownership within the organisation",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "AI initiatives are pursued by multiple teams without defined risk owners or governance bodies. Responsibilities for overseeing safety, privacy, and security are fragmented or absent. Impact includes gaps in control implementation, conflicting practices, and weak accountability.",
+    "mitigations": [
+      {
+        "control_name": "Establishment of an AI governance committee or board",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Assignment of risk owners for key AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic governance reviews and reporting to senior management",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Updates to RACI matrices after incidents and audits",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "governance",
+        "ownership",
+        "accountability"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-134",
+    "title": "AI systems deployed without formal risk assessment",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "Teams ship AI features directly to production without structured risk assessments or threat modelling. Relevant privacy, security, and safety risks are neither identified nor documented. Impact includes unmitigated harms, inconsistent controls, and lack of evidence for auditors or regulators.",
+    "mitigations": [
+      {
+        "control_name": "Mandatory AI-specific risk assessment in development lifecycle",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Templates and guidance for AI threat modelling",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Gate reviews enforcing completion of assessments",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Retrospective risk assessments for legacy systems",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "ENISA FAICP"
+      ],
+      "tags": [
+        "risk-assessment",
+        "SSDLC",
+        "AI-governance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-135",
+    "title": "Insufficient documentation for regulatory AI technical files",
+    "category": "Governance",
+    "sub_category": "Documentation",
+    "description": "For in-scope AI systems, technical documentation required by regulation (such as the EU AI Act) is incomplete, inconsistent, or outdated. Auditors cannot verify compliance with requirements on data governance, risk management, and oversight. Impact includes regulatory findings, delays to market access, and potential product withdrawal.",
+    "mitigations": [
+      {
+        "control_name": "Standard templates for AI technical documentation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Centralised repository for AI documentation with version control",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic internal audits of technical file completeness",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation plans to close documentation gaps",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "documentation",
+        "technical-file",
+        "compliance"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-136",
+    "title": "Unclear boundaries between experimental and production AI",
+    "category": "Governance",
+    "sub_category": "Lifecycle management",
+    "description": "Experimental AI projects are accessible to real users or production data without appropriate controls. Stakeholders cannot distinguish between prototypes and production-ready systems. Impact includes unintended reliance on unstable models and unnoticed exposure of sensitive data.",
+    "mitigations": [
+      {
+        "control_name": "Environment separation for experimentation and production",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Labelling and access control for experimental AI tools",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Change management for promotion of models to production",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Decommissioning procedures for outdated experimental systems",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "experimentation",
+        "environments",
+        "change-management"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-137",
+    "title": "AI-enabled surveillance undermines privacy expectations",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "Organisations deploy computer vision, audio analytics, or behaviour analysis in workplaces and public spaces without sufficient safeguards. Individuals experience pervasive monitoring and chilling effects on behaviour. Impact includes privacy violations, legal challenges, and reputational damage.",
+    "mitigations": [
+      {
+        "control_name": "Strict necessity and proportionality assessments for surveillance use cases",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Privacy-by-design techniques such as on-device processing and minimisation",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Transparency notices and signage for monitored areas",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Regular reviews and possible rollback of intrusive deployments",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "GDPR"
+      ],
+      "tags": [
+        "surveillance",
+        "computer-vision",
+        "workplace"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-138",
+    "title": "Deepfake content erodes trust in information ecosystems",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "Advances in generative models enable realistic synthetic media that is difficult for users to distinguish from authentic content. Malicious actors use deepfakes for fraud, harassment, or political manipulation. Impact includes financial losses, psychological harm, and erosion of trust in institutions.",
+    "mitigations": [
+      {
+        "control_name": "Watermarking and provenance metadata for generated content",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Detection tools for synthetic media used by platforms and authorities",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "User education and awareness campaigns about deepfakes",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Content moderation and takedown processes",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA AI Threat Landscape",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "deepfake",
+        "misinformation",
+        "fraud"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-139",
+    "title": "AI-generated misinformation accelerates social polarisation",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "Automated content generation allows rapid creation of targeted misinformation tailored to specific demographics. Coordinated campaigns exploit this to amplify divisive narratives and undermine public discourse. Impact includes polarisation, reduced trust in media, and potential destabilisation of democratic processes.",
+    "mitigations": [
+      {
+        "control_name": "Platform-level detection and labelling of synthetic political content",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Limits on automated bot creation and mass messaging",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Collaboration with fact-checkers and civil society",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Media literacy initiatives for the public",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports",
+        "ENISA AI Threat Landscape"
+      ],
+      "tags": [
+        "misinformation",
+        "politics",
+        "social-media"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-140",
+    "title": "AI-driven credit scoring exacerbates financial exclusion",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "AI-based credit scoring models rely on proxies and patterns that may disadvantage certain demographics or socioeconomic groups. Individuals may be denied credit or receive worse terms without clear explanations. Impact includes financial exclusion, discrimination claims, and regulatory action.",
+    "mitigations": [
+      {
+        "control_name": "Fairness metrics and disparate impact analysis for credit models",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Use of interpretable models or explanation techniques for decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Appeal and contestation mechanisms for affected individuals",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Periodic reviews by compliance and ethics teams",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "EU AI Act"
+      ],
+      "tags": [
+        "credit-scoring",
+        "fairness",
+        "financial-inclusion"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-141",
+    "title": "AI-based hiring tools entrench workplace bias",
+    "category": "Societal",
+    "sub_category": "Fundamental rights",
+    "description": "Automated screening and ranking of candidates inherits biases from historical hiring data, disadvantaging underrepresented groups. Organisations rely heavily on these tools without sufficient oversight. Impact includes discriminatory hiring practices, legal liability, and reputational harm.",
+    "mitigations": [
+      {
+        "control_name": "Bias audits and disparate impact testing on hiring models",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Human review of AI-supported hiring decisions",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Model retraining with more representative data",
+        "control_type": "Corrective"
+      },
+      {
+        "control_name": "Transparency to candidates about AI use in hiring",
+        "control_type": "Preventive"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "hiring",
+        "HR",
+        "bias"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-142",
+    "title": "Emotion recognition systems misinterpret human states",
+    "category": "Societal",
+    "sub_category": "Safety",
+    "description": "AI systems claim to infer emotions or mental states from facial expressions or voice but lack scientific robustness. Decisions about individuals are made based on these inferences in contexts like education, employment, or policing. Impact includes unfair treatment, stigma, and harm to fundamental rights.",
+    "mitigations": [
+      {
+        "control_name": "Avoidance or strict limitation of emotion recognition in sensitive domains",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Scientific validation and independent review of claimed capabilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Transparency and consent from affected individuals",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Appeal processes and human oversight where systems are used",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "EU AI Act",
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "emotion-recognition",
+        "biometrics",
+        "fundamental-rights"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-143",
+    "title": "AI tools intensify workplace monitoring and pressure",
+    "category": "Societal",
+    "sub_category": "Labour & economic impact",
+    "description": "Productivity monitoring tools use AI to track keystrokes, webcam feeds, or application usage, scoring worker performance continuously. This creates stress, micromanagement, and potential privacy violations. Impact includes reduced wellbeing, labour disputes, and public criticism.",
+    "mitigations": [
+      {
+        "control_name": "Impact assessments involving worker representatives",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Limits on data types and monitoring intrusiveness",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Clear policies and transparency to employees",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular review of monitoring outcomes and complaints",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ISO/IEC 42001",
+        "GDPR"
+      ],
+      "tags": [
+        "workplace",
+        "monitoring",
+        "labour"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-144",
+    "title": "AI adoption creates digital divide between organisations",
+    "category": "Societal",
+    "sub_category": "Labour & economic impact",
+    "description": "Only well-resourced organisations can adopt and govern advanced AI safely, while smaller entities struggle to keep pace. This exacerbates market concentration and reduces competition. Impact includes systemic inequality and economic dependency on a few large AI providers.",
+    "mitigations": [
+      {
+        "control_name": "Support frameworks and shared resources for SMEs adopting AI",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regulatory incentives for open and interoperable AI ecosystems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Sectoral guidance tailored to smaller organisations",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Monitoring of market concentration by regulators",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "SME",
+        "market-structure",
+        "concentration"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-145",
+    "title": "Dual-use AI capabilities are repurposed for harmful applications",
+    "category": "Societal",
+    "sub_category": "Misuse",
+    "description": "AI models designed for beneficial purposes, such as biological or chemical design, can also be used to optimise harmful agents. Insufficient safeguards allow misuse by malicious actors. Impact includes serious safety risks and potential violations of international norms.",
+    "mitigations": [
+      {
+        "control_name": "Dual-use risk assessment for high-impact AI capabilities",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Access controls and vetting for sensitive model usage",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring for unusual query patterns and abuse indicators",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Kill-switch and access revocation mechanisms",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "dual-use",
+        "biosecurity",
+        "chemistry"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-146",
+    "title": "Environmental impact of large-scale AI training is unmanaged",
+    "category": "Societal",
+    "sub_category": "Safety",
+    "description": "Training and running large AI models consumes substantial energy and resources, but organisations do not measure or manage this impact. Unchecked growth exacerbates carbon emissions and strain on infrastructure. Impact includes environmental harm and reputational criticism.",
+    "mitigations": [
+      {
+        "control_name": "Measurement of energy use and emissions for major AI workloads",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Optimisation of model architectures and training schedules",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of greener data centres and renewable energy",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Public reporting and targets for AI environmental impacts",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "environment",
+        "energy",
+        "sustainability"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-147",
+    "title": "International data transfers for AI lack safeguards",
+    "category": "Data",
+    "sub_category": "Data privacy",
+    "description": "Training and inference data is transferred to or accessed from third countries without adequate data protection safeguards. AI vendors process personal data in jurisdictions with weaker protections. Impact includes unlawful international transfers, enforcement actions, and contractual disputes.",
+    "mitigations": [
+      {
+        "control_name": "Assessment of cross-border data flows for AI systems",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Use of appropriate transfer mechanisms and safeguards",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Vendor contracts reflecting data protection obligations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Periodic reviews of international transfer arrangements",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "GDPR",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "data-transfer",
+        "third-country",
+        "privacy"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-148",
+    "title": "Copyright status of training data is unclear",
+    "category": "Data",
+    "sub_category": "Data governance",
+    "description": "AI models are trained on large web-scraped datasets containing copyrighted works without clear licences or documentation. Rights holders may challenge training and outputs. Impact includes legal disputes, damages claims, and pressure to re-train models on compliant data.",
+    "mitigations": [
+      {
+        "control_name": "Documentation of training data sources and licences",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Preferential use of licensed, public-domain, or opt-in datasets",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Monitoring of legal developments and rights-holder complaints",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Remediation plans for disputed content and retraining",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "International AI Safety Reports"
+      ],
+      "tags": [
+        "copyright",
+        "training-data",
+        "IP"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-149",
+    "title": "Inadequate user education on AI limitations leads to misuse",
+    "category": "Governance",
+    "sub_category": "Compliance",
+    "description": "End-users assume AI systems are more accurate or capable than they really are due to poor communication of limitations. They rely on recommendations in inappropriate contexts or ignore necessary safeguards. Impact includes operational errors, safety incidents, and loss of trust.",
+    "mitigations": [
+      {
+        "control_name": "Clear user guidance on appropriate and inappropriate uses",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "In-product warnings and explanations about limitations",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Training programs for staff using AI in critical workflows",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Feedback channels for users to report unexpected behaviour",
+        "control_type": "Detective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "NIST AI RMF",
+        "ISO/IEC 42001"
+      ],
+      "tags": [
+        "user-training",
+        "usability",
+        "risk-communication"
+      ]
+    }
+  },
+  {
+    "risk_id": "AI-R-150",
+    "title": "Incident response plans do not account for AI-specific failures",
+    "category": "Infrastructure",
+    "sub_category": "Resilience",
+    "description": "Organisational incident response procedures focus on traditional IT and security events but overlook AI-specific failure modes such as model corruption, harmful outputs, or data leakage through model behaviour. Impact includes slow or inadequate reactions to AI incidents and magnified harm.",
+    "mitigations": [
+      {
+        "control_name": "Extension of incident response plans to cover AI scenarios",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "AI-specific playbooks for common incident types",
+        "control_type": "Preventive"
+      },
+      {
+        "control_name": "Regular exercises simulating AI-related incidents",
+        "control_type": "Detective"
+      },
+      {
+        "control_name": "Post-incident reviews focusing on AI controls and governance",
+        "control_type": "Corrective"
+      }
+    ],
+    "references_tags": {
+      "references": [
+        "ENISA FAICP",
+        "NIST AI RMF"
+      ],
+      "tags": [
+        "incident-response",
+        "playbooks",
+        "resilience"
+      ]
+    }
+  }
+]
